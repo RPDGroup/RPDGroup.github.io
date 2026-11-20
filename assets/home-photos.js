@@ -5,7 +5,6 @@
   const slides = [...root.querySelectorAll('.photo-slide')];
   const controls = root.querySelector('.photo-controls');
   if (slides.length < 2 || !controls) return;
-  const wall = root.querySelector('.photo-wall');
   const page = root.closest('[data-page]');
   const play = root.querySelector('[data-photo-play]');
   const selector = root.querySelector('[data-photo-select]');
@@ -15,14 +14,13 @@
   const interval = Math.max(3000, Number(root.dataset.interval) || 3000);
   const preparations = new Map();
   let index = 0;
-  let paused = motion.matches;
-  let hovering = false;
+  let paused = false;
   let onscreen = !('IntersectionObserver' in window);
   let timer;
   let request = 0;
 
   function canRotate() {
-    return !paused && !hovering && onscreen && !page?.hidden &&
+    return !paused && onscreen && !page?.hidden &&
       document.visibilityState === 'visible' && !document.querySelector('dialog[open]');
   }
 
@@ -64,7 +62,6 @@
 
   async function change(nextIndex, manual = false) {
     window.clearTimeout(timer);
-    if (manual) setPaused(true);
     const ticket = ++request;
     const target = (nextIndex + slides.length) % slides.length;
     root.setAttribute('aria-busy', 'true');
@@ -81,12 +78,25 @@
       return;
     }
     const moveFocus = manual && slides[index].contains(document.activeElement);
-    for (const [i, slide] of slides.entries()) {
-      slide.hidden = i !== target;
-      slide.classList.remove('is-entering');
+    const previous = slides[index];
+    const incoming = slides[target];
+    for (const slide of slides) {
+      slide.hidden = slide !== incoming;
+      slide.inert = slide !== incoming;
+      slide.classList.remove('is-entering', 'is-leaving');
     }
     index = target;
-    if (!motion.matches) slides[index].classList.add('is-entering');
+    if (!motion.matches && previous !== incoming) {
+      previous.hidden = false;
+      previous.classList.add('is-leaving');
+      incoming.classList.add('is-entering');
+      window.setTimeout(() => {
+        if (previous !== slides[index] && previous.classList.contains('is-leaving')) {
+          previous.hidden = true;
+          previous.classList.remove('is-leaving');
+        }
+      }, 1550);
+    }
     label.textContent = slides[index].dataset.photoLabel;
     selector.value = String(index);
     if (manual) announcement.textContent = `Photo set ${index + 1} of ${slides.length}: ${label.textContent}`;
@@ -100,11 +110,10 @@
   root.querySelector('[data-photo-next]').addEventListener('click', () => change(index + 1, true));
   selector.addEventListener('change', () => change(Number(selector.value), true));
   root.addEventListener('focusin', event => {
-    if (event.target !== play && !play.contains(event.target)) setPaused(true);
+    if (event.target.closest('.wall-photo') && event.target.matches(':focus-visible')) setPaused(true);
   });
-  root.addEventListener('click', event => {
-    if (event.target.closest('[data-media]')) setPaused(true);
-  });
+  const viewer = document.querySelector('dialog.media-viewer') || document.querySelector('dialog');
+  viewer?.addEventListener('close', schedule);
   root.addEventListener('keydown', event => {
     if (event.target instanceof HTMLSelectElement) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -113,16 +122,8 @@
       change(index + (event.key === 'ArrowLeft' ? -1 : 1), true);
     }
   });
-  wall.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') { hovering = true; schedule(); }
-  });
-  wall.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') { hovering = false; schedule(); }
-  });
-  wall.addEventListener('animationend', event => event.target.classList.remove('is-entering'));
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('hashchange', schedule);
-  motion.addEventListener('change', event => { if (event.matches) setPaused(true); });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       onscreen = entries[0].isIntersecting;

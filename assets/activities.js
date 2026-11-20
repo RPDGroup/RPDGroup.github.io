@@ -13,6 +13,9 @@
       photo.hidden = category !== 'all' && photo.dataset.activityCategory !== category;
       if (!photo.hidden) visible += 1;
     }
+    for (const section of page.querySelectorAll('[data-photo-section]')) {
+      section.hidden = category !== 'all' && section.dataset.photoSection !== category;
+    }
     for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
     count.textContent = `${visible} ${visible === 1 ? 'photograph' : 'photographs'}`;
     empty.hidden = visible > 0;

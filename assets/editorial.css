@@ -1,0 +1,120 @@
+/* Reading layouts and article metadata */
+:is(#research, #news, #about, #contact) > .section {
+  padding-block: clamp(24px, 3vw, 44px) clamp(38px, 5vw, 68px);
+}
+
+#research .reading { max-width: 960px; }
+#research .research-detail {
+  display: block;
+  padding-block: clamp(23px, 3vw, 36px);
+  border-color: #dce2e9;
+}
+#research .research-detail:first-child { padding-top: 0; }
+#research .research-detail:last-child { padding-bottom: 0; }
+/* The section number is already included in the topic label. */
+#research .detail-number { display: none; }
+
+:is(#research, #news, #contact) .tag {
+  margin-bottom: 7px;
+  color: #355782;
+  font-size: 11px;
+  letter-spacing: .065em;
+}
+
+:is(#research .research-detail, #about .about-copy, #contact .contact-box) h2,
+#news .news-item h2 {
+  margin-bottom: 12px;
+  color: #202b3d;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.23;
+  letter-spacing: -.028em;
+}
+
+#research .research-detail :is(p, ul) { max-width: 80ch; }
+#research .research-detail li + li { margin-top: 5px; }
+
+#research .model-figure {
+  margin-top: 18px;
+  padding: clamp(12px, 2vw, 22px);
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+}
+#research .model-figure figcaption { margin-top: 10px; }
+
+#news .news-item {
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 30px);
+  padding-block: 20px;
+  border: 0;
+  border-bottom: 1px solid #dce2e9;
+}
+#news .news-item:first-of-type { padding-top: 0; }
+#news .news-item.has-thumb { grid-template-columns: 105px minmax(0, 1fr) minmax(150px, 19%); }
+#news .news-item h2 { margin-bottom: 6px; font-size: clamp(19px, 2vw, 25px); }
+#news .news-item-thumb { border-color: #dce2e9; box-shadow: none; }
+#news .news-item p { margin-bottom: 7px; }
+
+#about .about-layout { gap: clamp(22px, 4vw, 48px); }
+#about .about-copy > a { margin-top: 14px; }
+#about .about-layout img { border-radius: 8px; }
+#about .caption { margin-top: 8px; }
+
+#contact .contact-grid { gap: 16px; }
+#contact .contact-box {
+  padding: clamp(18px, 2.3vw, 30px);
+  border-color: #dce2e9;
+  border-radius: 8px;
+  box-shadow: none;
+}
+#contact .contact-meta { margin-top: 16px; }
+#contact .contact-meta > div { padding-block: 9px; }
+#contact .contact-meta dd { min-width: 0; overflow-wrap: anywhere; }
+#contact .contact-clock { border-radius: 5px; background: #edf2f8; color: #355782; }
+#contact .contact-actions { margin-top: 18px; gap: 8px; }
+#contact .contact-copy-status:empty { margin: 0; min-height: 0; }
+
+/* Bilingual chapters keep serif reading text and share the site's navigation palette. */
+#analects { background: #f7f9fb; }
+#analects .analects-toc { gap: 6px; margin-top: 18px; }
+#analects .analects-toc a {
+  padding: 6px 13px;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  background: #fff;
+  color: #355782;
+  font-family: inherit;
+  letter-spacing: 0;
+}
+#analects .analects-toc a:hover { background: #edf2f8; border-color: #a2b2c6; transform: none; }
+#analects .analects-text { padding-block: clamp(20px, 3vw, 36px) 48px; }
+#analects .analects-text article {
+  margin-bottom: 16px;
+  padding: clamp(18px, 3.5vw, 42px);
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+}
+#analects .analects-head { gap: 12px; margin-bottom: 20px; padding-bottom: 13px; border-color: #dce2e9; }
+#analects .analects-seal { border-color: #dce2e9; background: #edf2f8; color: #355782; }
+#analects .analects-latin { color: #355782; letter-spacing: .12em; }
+#analects .analects-pair { margin-bottom: 16px; }
+#analects .analects-pair p[lang="en"] { color: #546476; }
+#analects .analects-date { padding-bottom: 12px; border-color: #dce2e9; }
+#analects .analects-date p { color: #536273; }
+#analects .analects-figure { margin-bottom: 18px; border-color: #dce2e9; background: #f7f9fb; box-shadow: none; }
+#analects .analects-quote {
+  margin-top: 18px;
+  padding: clamp(14px, 2vw, 24px);
+  background: #f1f5f9;
+  border-color: #6681a0;
+}
+#analects .analects-note { margin-bottom: 0; padding-top: 12px; border-color: #dce2e9; }
+#analects .analects-attest p, #analects .analects-note p { color: #546476; }
+
+@media (max-width: 740px) {
+  #news .news-item, #news .news-item.has-thumb { grid-template-columns: 1fr; gap: 8px; }
+  #news .news-item > div:first-child { display: flex; align-items: baseline; gap: 9px; }
+  #news .news-item .tag { margin: 0; }
+  #news .news-item-thumb { width: min(100%, 360px); margin-top: 4px; }
+}

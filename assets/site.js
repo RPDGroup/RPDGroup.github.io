@@ -206,15 +206,45 @@
   }
 
   const mottoes = [...document.querySelectorAll('.mission-quote')];
-  if (mottoes.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let currentMotto = 0;
-    mottoes.forEach((motto, index) => { motto.hidden = index !== 0; });
-    window.setInterval(() => {
-      if (document.hidden) return;
-      mottoes[currentMotto].hidden = true;
-      currentMotto = (currentMotto + 1) % mottoes.length;
-      mottoes[currentMotto].hidden = false;
-    }, 2000);
+  if (mottoes.length) {
+    const group = mottoes[0].parentElement;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const lines = mottoes.map(node => Array.from(node.textContent));
+    const output = document.createElement('span');
+    output.className = 'typed-motto mission-quote';
+    output.setAttribute('aria-hidden', 'true');
+    group.append(output);
+    const period = 3000;
+    const step = 80;
+    let index = 0, visible = false, timer, started;
+    group.classList.add('typing');
+
+    function tick() {
+      const elapsed = performance.now() - started;
+      const cycles = Math.floor(elapsed / period);
+      index = (index + cycles) % lines.length;
+      started += cycles * period;
+      const phase = elapsed % period;
+      const line = lines[index];
+      const count = motion.matches ? line.length : Math.min(line.length, 1 + Math.floor(phase / step));
+      output.textContent = line.slice(0, count).join('');
+      const next = count === line.length ? period : count * step;
+      timer = setTimeout(tick, Math.ceil(next - phase));
+    }
+    function synchronize() {
+      clearTimeout(timer);
+      if (visible && !document.hidden) {
+        started = performance.now();
+        tick();
+      }
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      synchronize();
+    }).observe(group);
+    motion.addEventListener('change', synchronize);
+    document.addEventListener('visibilitychange', synchronize);
+    synchronize();
   }
 
   const localClock = document.getElementById('contact-local-time');

@@ -15,7 +15,20 @@
         "width": 800,
         "height": 600
       },
-      "image": "assets/team-upright-1600.webp"
+      "image": "assets/team-upright-1600.webp",
+      "section": "everyday"
+    },
+    {
+      "id": "online-meeting",
+      "category": "together",
+      "thumbnail": {
+        "src": "assets/activities/online-meeting.webp",
+        "width": 800,
+        "height": 450
+      },
+      "image": "assets/activities/online-meeting.png",
+      "section": "meetings",
+      "title": "An online group meeting"
     },
     {
       "id": "group-evening",
@@ -26,7 +39,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/group-evening-full.webp"
+      "image": "assets/activities/group-evening-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-004",
@@ -37,7 +51,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-004-full.webp"
+      "image": "assets/activities/upload-004-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-007",
@@ -48,7 +63,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-007-full.webp"
+      "image": "assets/activities/upload-007-full.webp",
+      "section": "academic"
     },
     {
       "id": "upload-025",
@@ -59,7 +75,8 @@
         "width": 720,
         "height": 462
       },
-      "image": "assets/activities/upload-025-full.webp"
+      "image": "assets/activities/upload-025-full.webp",
+      "section": "graduation"
     },
     {
       "id": "upload-026",
@@ -70,7 +87,8 @@
         "width": 720,
         "height": 405
       },
-      "image": "assets/activities/upload-026-full.webp"
+      "image": "assets/activities/upload-026-full.webp",
+      "section": "meetings"
     },
     {
       "id": "upload-027",
@@ -81,7 +99,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-027-full.webp"
+      "image": "assets/activities/upload-027-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-028",
@@ -92,7 +111,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-028-full.webp"
+      "image": "assets/activities/upload-028-full.webp",
+      "section": "academic"
     },
     {
       "id": "upload-029",
@@ -103,7 +123,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-029-full.webp"
+      "image": "assets/activities/upload-029-full.webp",
+      "section": "academic"
     },
     {
       "id": "upload-030",
@@ -114,7 +135,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-030-full.webp"
+      "image": "assets/activities/upload-030-full.webp",
+      "section": "academic"
     },
     {
       "id": "upload-031",
@@ -125,7 +147,8 @@
         "width": 720,
         "height": 327
       },
-      "image": "assets/activities/upload-031-full.webp"
+      "image": "assets/activities/upload-031-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-032",
@@ -136,7 +159,8 @@
         "width": 720,
         "height": 328
       },
-      "image": "assets/activities/upload-032-full.webp"
+      "image": "assets/activities/upload-032-full.webp",
+      "section": "meetings"
     },
     {
       "id": "upload-033",
@@ -147,7 +171,8 @@
         "width": 437,
         "height": 960
       },
-      "image": "assets/activities/upload-033-full.webp"
+      "image": "assets/activities/upload-033-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-034",
@@ -158,7 +183,8 @@
         "width": 720,
         "height": 328
       },
-      "image": "assets/activities/upload-034-full.webp"
+      "image": "assets/activities/upload-034-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-035",
@@ -169,7 +195,8 @@
         "width": 540,
         "height": 960
       },
-      "image": "assets/activities/upload-035-full.webp"
+      "image": "assets/activities/upload-035-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-036",
@@ -180,7 +207,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-036-full.webp"
+      "image": "assets/activities/upload-036-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-037",
@@ -191,7 +219,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-037-full.webp"
+      "image": "assets/activities/upload-037-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-038",
@@ -202,7 +231,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-038-full.webp"
+      "image": "assets/activities/upload-038-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-039",
@@ -213,7 +243,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-039-full.webp"
+      "image": "assets/activities/upload-039-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-040",
@@ -224,7 +255,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-040-full.webp"
+      "image": "assets/activities/upload-040-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-041",
@@ -235,7 +267,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-041-full.webp"
+      "image": "assets/activities/upload-041-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-042",
@@ -246,7 +279,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-042-full.webp"
+      "image": "assets/activities/upload-042-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-043",
@@ -257,7 +291,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-043-full.webp"
+      "image": "assets/activities/upload-043-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-044",
@@ -268,7 +303,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-044-full.webp"
+      "image": "assets/activities/upload-044-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-045",
@@ -279,7 +315,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-045-full.webp"
+      "image": "assets/activities/upload-045-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-046",
@@ -290,7 +327,8 @@
         "width": 720,
         "height": 541
       },
-      "image": "assets/activities/upload-046-full.webp"
+      "image": "assets/activities/upload-046-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-047",
@@ -301,7 +339,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-047-full.webp"
+      "image": "assets/activities/upload-047-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-048",
@@ -312,7 +351,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-048-full.webp"
+      "image": "assets/activities/upload-048-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-049",
@@ -323,7 +363,8 @@
         "width": 720,
         "height": 405
       },
-      "image": "assets/activities/upload-049-full.webp"
+      "image": "assets/activities/upload-049-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-050",
@@ -334,7 +375,8 @@
         "width": 720,
         "height": 404
       },
-      "image": "assets/activities/upload-050-full.webp"
+      "image": "assets/activities/upload-050-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-005",
@@ -345,7 +387,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-005-full.webp"
+      "image": "assets/activities/upload-005-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-003",
@@ -356,7 +399,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-003-full.webp"
+      "image": "assets/activities/upload-003-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-006",
@@ -367,7 +411,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-006-full.webp"
+      "image": "assets/activities/upload-006-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-008",
@@ -378,7 +423,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-008-full.webp"
+      "image": "assets/activities/upload-008-full.webp",
+      "section": "academic"
     },
     {
       "id": "upload-009",
@@ -389,7 +435,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-009-full.webp"
+      "image": "assets/activities/upload-009-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-010",
@@ -400,7 +447,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-010-full.webp"
+      "image": "assets/activities/upload-010-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-011",
@@ -411,7 +459,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-011-full.webp"
+      "image": "assets/activities/upload-011-full.webp",
+      "section": "graduation"
     },
     {
       "id": "upload-012",
@@ -422,7 +471,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-012-full.webp"
+      "image": "assets/activities/upload-012-full.webp",
+      "section": "graduation"
     },
     {
       "id": "upload-013",
@@ -433,7 +483,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-013-full.webp"
+      "image": "assets/activities/upload-013-full.webp",
+      "section": "graduation"
     },
     {
       "id": "upload-014",
@@ -444,7 +495,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-014-full.webp"
+      "image": "assets/activities/upload-014-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-015",
@@ -455,7 +507,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-015-full.webp"
+      "image": "assets/activities/upload-015-full.webp",
+      "section": "everyday"
     },
     {
       "id": "upload-016",
@@ -466,7 +519,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-016-full.webp"
+      "image": "assets/activities/upload-016-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-017",
@@ -477,7 +531,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-017-full.webp"
+      "image": "assets/activities/upload-017-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-018",
@@ -488,7 +543,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-018-full.webp"
+      "image": "assets/activities/upload-018-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-019",
@@ -499,7 +555,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-019-full.webp"
+      "image": "assets/activities/upload-019-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "upload-020",
@@ -510,7 +567,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-020-full.webp"
+      "image": "assets/activities/upload-020-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-022",
@@ -521,7 +579,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/upload-022-full.webp"
+      "image": "assets/activities/upload-022-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-023",
@@ -532,7 +591,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/upload-023-full.webp"
+      "image": "assets/activities/upload-023-full.webp",
+      "section": "outings"
     },
     {
       "id": "upload-001",
@@ -543,7 +603,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/upload-001-full.webp"
+      "image": "assets/activities/upload-001-full.webp",
+      "section": "academic"
     },
     {
       "id": "album-001",
@@ -554,7 +615,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-001-full.webp"
+      "image": "assets/activities/album-001-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-002",
@@ -565,7 +627,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-002-full.webp"
+      "image": "assets/activities/album-002-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-003",
@@ -576,7 +639,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/album-003-full.webp"
+      "image": "assets/activities/album-003-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-004",
@@ -587,7 +651,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-004-full.webp"
+      "image": "assets/activities/album-004-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-005",
@@ -598,7 +663,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-005-full.webp"
+      "image": "assets/activities/album-005-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-006",
@@ -609,7 +675,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-006-full.webp"
+      "image": "assets/activities/album-006-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-007",
@@ -620,7 +687,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-007-full.webp"
+      "image": "assets/activities/album-007-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-008",
@@ -631,7 +699,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-008-full.webp"
+      "image": "assets/activities/album-008-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-009",
@@ -642,7 +711,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-009-full.webp"
+      "image": "assets/activities/album-009-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-010",
@@ -653,7 +723,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-010-full.webp"
+      "image": "assets/activities/album-010-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-011",
@@ -664,7 +735,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/album-011-full.webp"
+      "image": "assets/activities/album-011-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-012",
@@ -675,7 +747,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/album-012-full.webp"
+      "image": "assets/activities/album-012-full.webp",
+      "section": "graduation"
     },
     {
       "id": "album-013",
@@ -686,7 +759,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/album-013-full.webp"
+      "image": "assets/activities/album-013-full.webp",
+      "section": "graduation"
     },
     {
       "id": "photo-046",
@@ -697,7 +771,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-046-full.webp"
+      "image": "assets/activities/photo-046-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-009",
@@ -708,7 +783,8 @@
         "width": 720,
         "height": 328
       },
-      "image": "assets/activities/photo-009-full.webp"
+      "image": "assets/activities/photo-009-full.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-016",
@@ -719,7 +795,8 @@
         "width": 720,
         "height": 405
       },
-      "image": "assets/activities/photo-016-full.webp"
+      "image": "assets/activities/photo-016-full.webp",
+      "section": "graduation"
     },
     {
       "id": "photo-042",
@@ -730,7 +807,8 @@
         "width": 640,
         "height": 427
       },
-      "image": "assets/photos/conference-group-1280.webp"
+      "image": "assets/photos/conference-group-1280.webp",
+      "section": "academic"
     },
     {
       "id": "photo-001",
@@ -741,7 +819,8 @@
         "width": 640,
         "height": 480
       },
-      "image": "assets/photos/research-discussion-1280.webp"
+      "image": "assets/photos/research-discussion-1280.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-027",
@@ -752,7 +831,8 @@
         "width": 640,
         "height": 480
       },
-      "image": "assets/photos/group-gathering-1280.webp"
+      "image": "assets/photos/group-gathering-1280.webp",
+      "section": "celebrations"
     },
     {
       "id": "photo-035",
@@ -763,7 +843,8 @@
         "width": 720,
         "height": 373
       },
-      "image": "assets/activities/photo-035-full.webp"
+      "image": "assets/activities/photo-035-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-036",
@@ -774,7 +855,8 @@
         "width": 640,
         "height": 854
       },
-      "image": "assets/photos/working-together-1280.webp"
+      "image": "assets/photos/working-together-1280.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-022",
@@ -785,7 +867,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-022-full.webp"
+      "image": "assets/activities/photo-022-full.webp",
+      "section": "outings"
     },
     {
       "id": "photo-043",
@@ -796,7 +879,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-043-full.webp"
+      "image": "assets/activities/photo-043-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-006",
@@ -807,7 +891,8 @@
         "width": 720,
         "height": 391
       },
-      "image": "assets/activities/photo-006-full.webp"
+      "image": "assets/activities/photo-006-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "photo-030",
@@ -818,7 +903,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-030-full.webp"
+      "image": "assets/activities/photo-030-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-002",
@@ -829,7 +915,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-002-full.webp"
+      "image": "assets/activities/photo-002-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-003",
@@ -840,7 +927,8 @@
         "width": 720,
         "height": 405
       },
-      "image": "assets/activities/photo-003-full.webp"
+      "image": "assets/activities/photo-003-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-005",
@@ -851,7 +939,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-005-full.webp"
+      "image": "assets/activities/photo-005-full.webp",
+      "section": "outings"
     },
     {
       "id": "photo-007",
@@ -862,7 +951,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-007-full.webp"
+      "image": "assets/activities/photo-007-full.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-008",
@@ -873,7 +963,8 @@
         "width": 540,
         "height": 960
       },
-      "image": "assets/activities/photo-008-full.webp"
+      "image": "assets/activities/photo-008-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-010",
@@ -884,18 +975,20 @@
         "width": 720,
         "height": 328
       },
-      "image": "assets/activities/photo-010-full.webp"
+      "image": "assets/activities/photo-010-full.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-011",
       "category": "together",
-      "title": "Graduation moment",
+      "title": "Flowers and a message of thanks",
       "thumbnail": {
         "src": "assets/activities/photo-011-thumb.webp",
         "width": 540,
         "height": 960
       },
-      "image": "assets/activities/photo-011-full.webp"
+      "image": "assets/activities/photo-011-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "photo-012",
@@ -906,18 +999,20 @@
         "width": 540,
         "height": 960
       },
-      "image": "assets/activities/photo-012-full.webp"
+      "image": "assets/activities/photo-012-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-017",
       "category": "together",
-      "title": "Graduation day",
+      "title": "A team field game",
       "thumbnail": {
         "src": "assets/activities/photo-017-thumb.webp",
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-017-full.webp"
+      "image": "assets/activities/photo-017-full.webp",
+      "section": "outings"
     },
     {
       "id": "photo-018",
@@ -928,7 +1023,8 @@
         "width": 720,
         "height": 541
       },
-      "image": "assets/activities/photo-018-full.webp"
+      "image": "assets/activities/photo-018-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-019",
@@ -939,18 +1035,20 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-019-full.webp"
+      "image": "assets/activities/photo-019-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-020",
       "category": "together",
-      "title": "Graduation memories",
+      "title": "A group photo on the lakeside road",
       "thumbnail": {
         "src": "assets/activities/photo-020-thumb.webp",
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-020-full.webp"
+      "image": "assets/activities/photo-020-full.webp",
+      "section": "outings"
     },
     {
       "id": "photo-021",
@@ -961,7 +1059,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-021-full.webp"
+      "image": "assets/activities/photo-021-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "photo-023",
@@ -972,7 +1071,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-023-full.webp"
+      "image": "assets/activities/photo-023-full.webp",
+      "section": "celebrations"
     },
     {
       "id": "photo-024",
@@ -983,7 +1083,8 @@
         "width": 720,
         "height": 405
       },
-      "image": "assets/activities/photo-024-full.webp"
+      "image": "assets/activities/photo-024-full.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-025",
@@ -994,7 +1095,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-025-full.webp"
+      "image": "assets/activities/photo-025-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-026",
@@ -1005,7 +1107,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-026-full.webp"
+      "image": "assets/activities/photo-026-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-028",
@@ -1016,7 +1119,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-028-full.webp"
+      "image": "assets/activities/photo-028-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-031",
@@ -1027,7 +1131,8 @@
         "width": 640,
         "height": 853
       },
-      "image": "assets/photos/research-presentation-1280.webp"
+      "image": "assets/photos/research-presentation-1280.webp",
+      "section": "academic"
     },
     {
       "id": "photo-032",
@@ -1038,7 +1143,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-032-full.webp"
+      "image": "assets/activities/photo-032-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-033",
@@ -1049,7 +1155,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-033-full.webp"
+      "image": "assets/activities/photo-033-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-037",
@@ -1060,7 +1167,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-037-full.webp"
+      "image": "assets/activities/photo-037-full.webp",
+      "section": "meetings"
     },
     {
       "id": "photo-039",
@@ -1071,7 +1179,8 @@
         "width": 720,
         "height": 960
       },
-      "image": "assets/activities/photo-039-full.webp"
+      "image": "assets/activities/photo-039-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-040",
@@ -1082,7 +1191,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-040-full.webp"
+      "image": "assets/activities/photo-040-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-041",
@@ -1093,7 +1203,8 @@
         "width": 720,
         "height": 481
       },
-      "image": "assets/activities/photo-041-full.webp"
+      "image": "assets/activities/photo-041-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-044",
@@ -1104,7 +1215,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/photo-044-full.webp"
+      "image": "assets/activities/photo-044-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-045",
@@ -1115,7 +1227,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-045-full.webp"
+      "image": "assets/activities/photo-045-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-047",
@@ -1126,7 +1239,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-047-full.webp"
+      "image": "assets/activities/photo-047-full.webp",
+      "section": "everyday"
     },
     {
       "id": "photo-048",
@@ -1137,7 +1251,8 @@
         "width": 720,
         "height": 480
       },
-      "image": "assets/activities/photo-048-full.webp"
+      "image": "assets/activities/photo-048-full.webp",
+      "section": "academic"
     },
     {
       "id": "photo-049",
@@ -1148,7 +1263,8 @@
         "width": 720,
         "height": 540
       },
-      "image": "assets/activities/photo-049-full.webp"
+      "image": "assets/activities/photo-049-full.webp",
+      "section": "academic"
     }
   ],
   "homepage_focal_points": {
@@ -1184,5 +1300,13 @@
       50,
       70
     ]
-  }
+  },
+  "homepage_first": [
+    "upload-024",
+    "group-evening",
+    "online-meeting"
+  ],
+  "homepage_last": [
+    "upload-004"
+  ]
 }
