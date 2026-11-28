@@ -215,7 +215,6 @@
     output.setAttribute('aria-hidden', 'true');
     group.append(output);
     const period = 3000;
-    const step = 80;
     let index = 0, visible = false, timer, started;
     group.classList.add('typing');
 
@@ -226,6 +225,8 @@
       started += cycles * period;
       const phase = elapsed % period;
       const line = lines[index];
+      // Keep the complete quotation on screen for at least half of its turn.
+      const step = Math.min(80, period / 2 / Math.max(1, line.length - 1));
       const count = motion.matches ? line.length : Math.min(line.length, 1 + Math.floor(phase / step));
       output.textContent = line.slice(0, count).join('');
       const next = count === line.length ? period : count * step;
