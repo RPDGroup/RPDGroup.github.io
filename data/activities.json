@@ -7,6 +7,18 @@
   ],
   "photos": [
     {
+      "id": "group-dinner",
+      "category": "together",
+      "title": "Dinner with the group",
+      "thumbnail": {
+        "src": "assets/activities/group-dinner-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/group-dinner-full.webp",
+      "section": "celebrations"
+    },
+    {
       "id": "upload-024",
       "category": "together",
       "title": "Together in the lab",
@@ -1302,6 +1314,7 @@
     ]
   },
   "homepage_first": [
+    "group-dinner",
     "upload-024",
     "group-evening",
     "online-meeting"

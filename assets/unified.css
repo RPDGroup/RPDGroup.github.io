@@ -90,3 +90,28 @@
 #activities .activity-filters {background:#edf1f5;border-radius:8px}
 #activities .activity-filters button {border-radius:6px;min-height:35px}
 #activities .activity-filters button[aria-pressed=true] {background:var(--ink)}
+
+#home .album-epigraph {
+  max-width:1500px;margin:0 auto;padding:6px clamp(12px,3vw,52px) 0;
+  display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;
+  color:var(--muted);font-size:15pt;line-height:1.35
+}
+.quote-window {grid-column:2;display:grid;overflow:hidden;text-align:center}
+.quote-window p {
+  grid-area:1/1;align-self:center;visibility:hidden;margin:0;padding:4px;
+  text-wrap:balance
+}
+.quote-window p.is-current {visibility:visible}
+.quote-window p span {white-space:nowrap}
+.album-epigraph a {color:inherit;text-decoration-color:#a8b3bf}
+.quote-toggle {
+  display:grid;place-items:center;flex:none;width:32px;height:36px;
+  border:0;background:transparent;color:inherit;cursor:pointer
+}
+.quote-toggle[hidden] {display:none}
+.quote-toggle span {width:8px;height:11px;border-inline:2px solid currentColor}
+.quote-toggle:hover,.quote-toggle:focus-visible {color:var(--ink)}
+.album-epigraph[data-paused="true"] .quote-toggle span {
+  width:0;height:0;border:5px solid transparent;border-right:0;border-left:8px solid currentColor
+}
+#home .album-epigraph + .photo-hero {padding-top:5px}

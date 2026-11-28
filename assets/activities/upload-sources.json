@@ -1616,6 +1616,39 @@
           "sha256": "a5650de328a7c52c3b74a16f86959c443e65b41465e843f7fb3fb7dd447ea55e"
         }
       ]
+    },
+    {
+      "id": "group-dinner",
+      "source_filename": "codex-clipboard-8ce213a1-e7c1-4d66-9448-599d967e0f60.jpg",
+      "source_sha256": "35f0f994aff5d97589dbb22b04fa7b73d811f2a51b8a5614faed96bdb7efd057",
+      "source_bytes": 320715,
+      "source_dimensions": [
+        1707,
+        1280
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1707,
+        1280
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/group-dinner-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 64972,
+          "sha256": "07d98f1aabe955fd0217e1395506772e46525eaf0eeab4fb07bcd9d36c4ae6e0"
+        },
+        {
+          "file": "assets/activities/group-dinner-full.webp",
+          "width": 1707,
+          "height": 1280,
+          "quality": 80,
+          "bytes": 232480,
+          "sha256": "fc8842e12f104b363d391a72787ab0702191a17cd849d4390d042adc5a671fe9"
+        }
+      ]
     }
   ],
   "duplicate_sources": [
