@@ -1,46 +1,311 @@
 (() => {
   const root = document.querySelector('.worldwide');
-  const endpoint = root?.dataset.endpoint;
-  if (!endpoint) return;
-  const note = root.querySelector('.world-note');
-  const plot = root.querySelector('.world-plot');
-  const tip = root.querySelector('.world-tip');
+  const plot = root?.querySelector('.world-plot');
+  const canvas = plot?.querySelector('.world-canvas');
+  const pinsEl = plot?.querySelector('.world-pins');
+  const tip = plot?.querySelector('.world-tip');
+  if (!plot || !canvas || !canvas.getContext) return;
+
+  const MAP = {"xMax":2.735385,"yTop":1.377236,"yBot":-0.979539,"hi":{"cols":360,"rows":155,"m":["00000000000000000000000000000000f760007ff8000000000000000000000000000000000000000000000000","0000000000000000000000000000007ffe9fffffff700000000000200000000000000000000000000000000000","00000000000000000000000000000fbff1fffffffe000000f8000c200000380000000000000000000000000000","000000000000000000000000000e1f3f07fffffffc00000fc00000000000037000000000000000000000000000","0000000000000000000000000e04017c1ffffffffd000000980000000000000000000000000000000000000000","000000000000000000000001c102dff80ffffffff0000001000000003000001ec0000008000000000000000000","0000000000000000000000013b87b5e0003ffffffc0000000000000780000ffff80003b0000000000000000000","00000000000000000000001820000000001ffffffc0000000000000c00001ffff4000000000000000000000000","00000000000000000000007f033bdbf0000fffffb00000000000000c0101ffffdfc38018000000000000000000","0000000000000000000000f7f67a33d8000fffffd00000000000001801d6ffffffffe03c800000000000000000","000000000003000100000087fc0e3ffe0007ffffb00000000000000c03d3bffffffff3dff80000400000000000","000000000000001ff8000006ff1e1fbf001fffffc00000000be0000083cffffffffffffffff000000000000000","00000000000000ffffe6ffc3fe669cdf0003ffff800000007ffe00403cebfffffffffffffffff3f00000000000","00000000003007fffffffff0706f396f8017ffe800000002ffffc21ffff7fffffffffffffffffffc0000000000","00000000007803fffffffffffffff80fe03fffc000000001fffff27ffff7fffffffffffffffffffe0000000000","00000000007e13ffffffffffffff803ee03ffd0021000001fffe6fffffffffffffffffffffffffff0000000000","0000000000387fffffffffffffffc17e401ff8003f800003f8fe1fffffffffffffffffffffffffff8000000000","00000000000007fffffffffffffce03f001fe0001f00000ff9ffbfffffffffffffffffffffffffff8000000000","0000000000083ffffffffffffff0001d001fe0000000001fe3ffffffffffffffffffffffffffffffe000000000","000000000001ffffffffffffff800786000fc000000200ffc7fffffffffffffffffffffffffffeffc000000000","000000000003ffdfffffffffff0007c0000fc000000000ffc7ffffffffffffffffffffffffffe27f0000000000","000000000007ffebfffffffffe0007e800018000000000ffe39fffffffffffffffffffffffffe0f00000000000","000000000001f9007ffffffffc000fe200000000000000ffe0fffffffffffffffffffffffff470c00000000000","00000000000030003ffffffffe001fe70000000000008067c2ffffffffffffffffffffffff8000c00000000000","000000000000580007fffffffe004fff800000000003c00bd2ffffffffffffffffffffffff8001f00000000000","00000000040200001fffffffffc00fff000000000000c019c3ffffffffffffffffffffffff0001f80000000000","00000000001800001fffffffffe01fff800000000001c01703ffffffffffffffffffffffff0001f80000000000","000000000080000007fffffffffc7fffe00000000006601417fffffffffffffffffffffffe0000fc2000000000","000000000400000027fffffffffcffffa0000000000e701ffffffffffffffffffffffffffff000780000000000","000000000000000027fffffffff8fffff0000000000ef8fffffffffffffffffffffffffffffa00300080000000","000000080000000007fffffffffcfffff00000000018f8fffffffffffffffffffffffffffffd00180000000000","000000000000000007ffffffffffffff800000000000fbfffffffffffffffffffffffffffffc80080000000000","00000000000000000fffffffffffffc220000000000107fffffffffffffffffffffffffffffec0000000000000","000000000000000006ffffffffffff8c6800000000003fffffffffffffffffffffffffffffff60000000000000","000000000000000002ffffffffffffe0f80000000000ffffffffffffffffffffffffffffffff00000000000000","000000000000000003ffffffffffffc07800000000003fffffffffffffffffffffffffffffff20000000000000","000000000000000007ffffffffffffc00800000000003fffffff73ff9fffffffffffffffffff10000000000000","000000000000000007ffffffffffffe00000000000001ffffffe23fe1ffffffffffffffffffe00000000000000","00000000000000000fffffffffffff700000000000001ffefffe33fc3ffffffffffffffffffe00000000000000","00000000000000000ffffffffffff8800000000000001fe63ffc01fe3ffffffffffffffffffe0e000000000000","00000000000000001ffffffffffff00000000000000ffe438ff8007e1ffffffffffffffffffc0f000000000000","00000000000000003fffffffffffe00000000000000ffe0987f8003f0fffffffffffffffffe002000000000000","00000000000000003fffffffffffe00000000000000ffc00e3fc783f83ffffffffffffffffe008000000000000","00000000000000003fffffffffff000000000000000ff8083bc1ffffc7ffffffffffffffefe004000000000000","00000000000000003ffffffffffe000000000000000ff208038fffffc7ffffffffffffffcdc006000000000000","00000000000000007ffffffffffc000000000000001ff00001c7ffff83ffffffffffffff88e002000000000000","00000000000000003ffffffffff4000000000000000fe000c0c7ffffc3ffffffffffffffe0f006000000000000","00000000000000003ffffffffff0000000000000000bc00c4097ffffe3fffffffffffffffc3807000000000000","00000000000000003ffffffffff800000000000000020ffc004033fffffffffffffffffff8180f000000000000","00000000000000003ffffffffff000000000000000021ffc003003fffffffffffffffffff01c7e000000000000","00000000000000003fffffffffe00000000000000003fffc000003fffffffffffffffffff810c8000000000000","00000000000000000fffffffff800000000000000007fffc000007fffffffffffffffffffc0168000000000000","000000000000000007ffffffff00000000000000001fffff808007fffffffffffffffffffe0180000000000000","000000000000000007fffffffe00000000000000001fffffe1f007ffffffffffffffffffff0080000000000000","000000000000000004fffffffc00000000000000001ffffff1feffffffffffffffffffffff0000000000000000","000000000000000004fffffc3c00000000000000001ffffffffffffffffffffffffffffffe0000000000000000","000000000000000002ffff840c00000000000000003ffffffffffbffc7ffffffffffffffff8000000000000000","0000000000000000027ffe000600000000000000027fffffffffffffe7ffffffffffffffff8000000000000000","0000000000000000077ffc000c0000000000000001fffffffffff3ffe3ffffffffffffffff0000000000000000","0000000000000000033ffc00060000000000000001fffffffffff9fff0dfffffffffffffff0000000000000000","0000000000000000013ffc00040000000000000003fffffffffff8fff43fffffffffffffff0000000000000000","0000000000000000011ff800000000000000000003fffffffffffcfffc2007fffffffffffe0000000000000000","0000000000000000000ff800000000000000000007fffffffffffc7ffc6007fffffffffffe4000000000000000","0000000000000000000ff80000000000000000000ffffffffffffe3ffff801fffffffffffc4000000000000000","00000000000000000007f0002d000000000000000ffffffffffffe3ffffc00fffff3fffff00000000000000000","00000040000000000007f00003800000000000001fffffffffffff3ffffc00ffffe3ffff800000000000000000","00000000000000000007f81e01c00000000000000fffffffffffff1ffff8005fff83fff8000000000000000000","00000010000000000007f81c00800000000000000fffffffffffff8ffff8001fff80fff0800000000000000000","00000000000000000007fc3c000f0000000000000fffffffffffff8ffff8000ffe00fff1800000000000000000","00000000000000000001fff8018c2000000000000fffffffffffffc7fff0000ffe007ff8001000000000000000","00000000000000000000fff800000000000000000fffffffffffffc3ffe0000ffc007ff8001800000000000000","000000000000000000001ff800000000000000000fffffffffffffe3ff00000ff8002ffc001800000000000000","0000000000000000000000ff80000000000000000fffffffffffffe3ff000007e00007fe001000000000000000","0000000000000000000000ffc0000100000000001ffffffffffffff1f8000007e00007ff000000000000000000","00000000000000000000003f80000100000000001ffffffffffffff9e0000003e00007ff000a00000000000000","00000000000000000000000780000000000000001ffffffffffffffd80000003f00006ff800a00000000000000","00000000000000000000000380090000000000000ffffffffffffffe00000001e000023f000280000000000000","000000000000000000000001803b00000000000007fffffffffffffe06000001e000023f000480000000000000","000000000000000000000001807fc8000000000003ffffffffffffff7e000000e000020c000280000000000000","000000000000000000000000c077fe000000000003fffffffffffffffe000000e000020c000200000000000000","0000000000000000000000007afffe000000000001fffffffffffffffc000000c80003080000c0000000000000","00000000000000000000000013ffff800000000001fffffffffffffffc000000080001000003c0000000000000","00000000000000000000000003ffffc00000000000fffffffffffffff80000000c0001800000c0000000000000","00000000000000000000000001ffffe000000000003ff87ffffffffff8000000080000c0008080000000000000","00000000000000000000000001fffffe00000000001ee07ffffffffff0000000000010e001e000000000000000","00000000000000000000000001ffffff0000000000080027fffffffff000000000000c6003c000000000000000","00000000000000000000000001ffffff8000000000000003ffffffffe000000000000660078040000000000000","00000000000000000000000003ffffff8000000000000003ffffffffc0000000000003301fc000000000000000","00000000000000000000000007ffffffc000000000000003ffffffff80000000000001d05fc000000000000000","0000000000000000000000000fffffffc000000000000003ffffffff00000000000005e87fe680000000000000","0000000000000000000000800fffffffe000000000000007fffffffe00000000000000f07f8000000000000000","0000000000000000000000001fffffffe800000000000007fffffffc00000000000000f07fc211c00000000020","0000000000000000000000001fffffffde00000000000007fffffffc00000000000000743f1d90d40000000000","0000000000000000000000001fffffffde80000000000003fffffff8000000000000007e3f1c002f8000000000","0000000000000000000000000ffffffffff8000000000001fffffff0000000000000003c0b142a7fe000000000","0000000000000000000000001ffffffffffc000000000001fffffff0000000000000001c0006001ff810000000","0000000000000000000000001fffffffffff000000000000ffffffe0000000000000000c00100007fc10000000","0000000000000000000000001fffffffffff800000000000ffffffe0000000000000000000000023fe60000000","0000000000000000000000000fffffffffff8000000000007fffffe00000000000000003b0000001fe00800000","00000000000000000000000007ffffffffff8000000000007fffffe000000000000000007c000003ee00000000","00000000000000000000000007ffffffffff8000000000007fffffe0000000000000000000be6000e300400000","00000000000000000000000003ffffffffff8000000000007fffffe00000000000000000001180000380100000","00000000000000000000000003ffffffffff0000000000007ffffff00000000000000000000000000040080000","00000000000000000000000001fffffffffe0000000000003ffffff00000000000000000000000004000000000","00000000000000000000000001fffffffffe0000000000003ffffff00000000000000000000000904000000000","00000000000000000000000000fffffffffc0000000000007ffffff00000000000000000000007f04000000000","00000000000000000000000000fffffffff8000000000000fffffff01c00000000000000000007f0c000000000","000000000000000000000000007ffffffff8000000000000fffffff01c000000000000000000efc0e000000000","000000000000000000000000003ffffffff8000000000000fffffff03c000000000000000001ffe0f000000000","000000000000000000000000000ffffffff8000000000000ffffffe0f8000000000000000003fff0f000004004","1000000000000000000000000007fffffff8000000000000ffffffc1f8000000000000000007fff9f000000000","0000000000000000000000000003fffffff8000000000000ffffff01f800000000000000000ffffff000000010","0000000000000000000000000001fffffff8000000000000fffffe00f000000000000000000ffffff000000000","0000000000000000000000000001fffffff80000000000007ffffc00f000000000000000003ffffff800000000","0000000000000000000000000001fffffff00000000000007ffffc01f00000000000000003fffffffc00040000","0000000000000000000000000001fffffff00000000000003ffffc01e00000000000000007fffffffc00020000","0000000000000000000000000001ffffffe00000000000003ffffc03e0000000000000000ffffffffe00000000","0000000000000000000000000001ffffff800000000000003ffffe01e0000000000000001ffffffffe00000000","0000000000000000000000000001fffffe000000000000003ffffe03c0000000000000003fffffffff00000000","0000000000000000000000000000fffffc000000000000003ffff801c0000000000000003fffffffff00000000","0000000000000000000000000000fffff8000000000000003ffff00000000000000000005fffffffff00000000","0000000000000000000000000000fffff8000000000000001ffff00000000000000000003fffffffff00000000","0000000000000000000000000000fffff8000000000000001ffff00000000000000000003fffffffff00000000","0000000000000000000000000000fffff8000000000000000fffe00000000000000000003fffffffff00000000","0000000000000000000000000001fffff0000000000000000fffc00000000000000000003ffffffffe00000000","0000000000000000000000000000fffff0000000000000000fffc00000000000000000003ffffffffe00000000","0000000000000000000000000000fffff00000000000000007ff800000000000000000003ffffffffc00000000","0000000000000000000000000000ffffe00000000000000007ff000000000000000000003ffc3ffff800000000","0000000000000000000000000000ffffc00000000000000007fe000000000000000000003fe01ffff000000000","0000000000000000000000000000ffffc00000000000000007fc000000000000000000007f800dffe000000000","0000000000000000000000000000ffff8000000000000000030000000000000000000000780003ffc000000000","0000000000000000000000000000fffc0000000000000000000000000000000000000000000003ffc000010000","0000000000000000000000000000fffc0000000000000000000000000000000000000000000001ff8000010000","0000000000000000000000000000fffe0000000000000000000000000000000000000000000001ff0000010000","0000000000000000000000000000fffe0000000000000000000000000000000000000000000001fc0000014000","0000000000000000000000000000fff80000000000000000000000000000000000000000000000100000038000","0000000000000000000000000000ffe00000000000000000000000000000000000000000000000000000070000","0000000000000000000000000000ffe00000000000000000000000000000000000000000000000080000060000","0000000000000000000000000000ff000000000000000000000000000000000000000000000000700000380000","0000000000000000000000000000bfc00000000000000000000000000000000000000000000000600000e00000","0000000000000000000000000000bf800000000000000000000000000000000000000000000000e00001800000","00000000000000000000000000003f800000000000000000000000000000000000000000000000000007000000","00000000000000000000000000003f80000000000000000000000000000000000000000000000000001c000000","00000000000000000000000000003f000000000000000000000000000000000000000000000000000038000000","0000000000000000000000000000ff000000000000000000000000000000000000000000000000000030000000","00000000000000000000000000003fc00000000000000000000000000000000000000000000000000000000000","00000000000000000000000000003f800000000000000000000000000000000000000000000000000000000000","00000000000000000000000000005f000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000001f000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000001f000000000000000000000000000000000000000000000000000000000000","00000000000000000000000000000f008000000000000000000000000000000000000000000000000000000000","000000000000000000000000000001800000000000000000000000000000000000000000000000000000000000","000000000000000000000000000007c00000000000000000000000000000000000000000000000000000000000","000000000000000000000000000001f00000000000000000000000000000000000000000000000000000000000","000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]},"lo":{"cols":200,"rows":86,"m":["000000000000000007fc3fc000000000000000000000000000","0000000000000002ff8ffff0003c0000038000000000000000","00000000000000883c7ffff0006c0000000000000000000000","00000000000003489007fff000000018007f00280000000000","000000000000381b4007fff00000002003ff80040000000000","0000000000007f91f807ffe000000060fbffffa7c000000000","00000000fe061fcc6f07ff6000070000dffffffffe10000000","00000187ffffe02d9707fc00001ff97fefffffffffff800000","000003cbffffffff0f87f800003fdbffdfffffffffffc00000","0000001fffffffff3e03c03c0079efffffffffffffffc00000","0000001fffffffe10c03800001f7fffffffffffffffff00000","0000003fffffffc07003800001f3ffffffffffffffcbc00000","0000003c0fffff80f200000003f1fffffffffffffd66000000","0000001007ffff80fe0000006079fffffffffffff807000000","0000004007ffffe0fe00000000a3fffffffffffff007000000","0000000003fffffbff800000b08ffffffffffffff803000000","0000000001fffffbff800001bbffffffffffffffff81000000","0000000003ffffffff0000003fffffffffffffffff00000000","0000000002ffffffe48000000fffffffffffffffffc0000000","0000000001fffffff1c000003fffffffffffffffff80000000","0000000003fffffff80000001fffe9f3ffffffffff80000000","0000000003fffffff00000001fdfc1e3ffffffffff10000000","0000000007ffffff00000001fc6fc0f3ffffffffff18000000","0000000007ffffff00000000f8b3cc78fffffffffc00000000","000000000ffffffc00000001f08b7ff9ffffffffbc08000000","000000000ffffff800000000f0093ff8ffffffff8c08000000","0000000007fffff80000000061905ffcfffffffff218000000","0000000007fffff0000000001fc085ffffffffffc378000000","0000000003ffffe000000000ff8001ffffffffffe020000000","0000000003ffff8000000001fff103fffffffffff000000000","0000000002ffff8000000001fffdfffffffffffff040000000","0000000000ff888000000003fffffbfdfffffffff800000000","00000000017f008000000007fffffdfcfffffffff800000000","00000000007f00800000000ffffffcff1ffffffff000000000","00000000003e00000000000ffffffeff60fffffff400000000","0000000000be01000000001ffffffe7ff07fffffa400000000","00000000001e08400000001fffffff7ff03fe3fe0000000000","00000000001e10000000001fffffff3fe00fe1fc8000000000","00000000001f705d0000001fffffff9fe00fc0fc0200000000","000000000007f0000000001fffffff9f800f80fe0200000000","0000000000007c000000001fffffffdf0007003f0200000000","0000000000003c000000001fffffffec0007003f0000000000","0000000000000c080000001ffffffff0000700270000000000","000000000000043c0000000ffffffff7000300220080000000","00000000000003bfc0000007ffffffff000280200040000000","000000000000007ff0000007ffffffff000080100040000000","000000000000007ffc000003f9fffffe000000080c40000000","000000000000007ffe000000007ffffe000000681c00000000","000000000000007fff000000007ffffc0000003c3800000000","00000000000000ffff000000007ffff8000000187c00000000","00000000000001fffe800000007ffff0000000087800000000","00000000000001ffffe00000007fffe00000000e7a06800000","00000000000001fffffc0000003fffc0000000060b2bf08000","00000000000001ffffff0000001fffc0000000020200f80000","00000000000000ffffff8000001fffc00000000140027c0000","00000000000000ffffff8000001fffc0000000007000b40000","000000000000007fffff0000001fffc0000000000280020800","000000000000007ffffe0000000fffc0000000000008200000","000000000000003ffffe0000001fffc000000000000e200000","000000000000003ffffe0000001fffc300000000005e300000","000000000000001ffffe0000003fffc60000000000fe300000","0000000000000007fffe0000003fff8e0000000001ff700004","0000000000000003fffc0000001fff0e0000000003fff00000","0000000000000003fffc0000001ffe0c000000000ffff80400","0000000000000003fffc0000000ffe1c000000003ffff80200","0000000000000003ffe00000000ffe0c000000007ffffc0000","0000000000000003ffc00000000ffc08000000007ffffe0000","0000000000000003ffc00000000ffc00000000007ffffc0000","0000000000000003ffc000000007f800000000007ffffc0000","0000000000000003ff8000000007f800000000007ffffc0000","0000000000000003ff0000000003f000000000007ffff80000","0000000000000003ff0000000007e00000000000781ff00000","0000000000000003fb0000000002000000000000400fe00000","0000000000000003fc00000000000000000000000007c00000","0000000000000003fc00000000000000000000000007800200","0000000000000003f000000000000000000000000000000600","0000000000000003f000000000000000000000000000000400","0000000000000003e000000000000000000000000002001000","0000000000000001e000000000000000000000000000006000","0000000000000001c000000000000000000000000000018000","0000000000000001e000000000000000000000000000000000","0000000000000000e000000000000000000000000000000000","0000000000000001e000000000000000000000000000000000","00000000000000006100000000000000000000000000000000","00000000000000001000000000000000000000000000000000","00000000000000001000000000000000000000000000000000"]}};
+  const A0 = 0.8707, A1 = -0.131979, A2 = -0.013791, A3 = 0.003971, A4 = -0.001529;
+  const B0 = 1.007226, B1 = 0.015085, B2 = -0.044475, B3 = 0.028874, B4 = -0.005916;
+  const RAD = Math.PI / 180;
+  const TAU = Math.PI * 2;
+
+  function project(lon, lat) {
+    const lam = lon * RAD;
+    const phi = lat * RAD;
+    const p2 = phi * phi;
+    const p4 = p2 * p2;
+    const x = lam * (A0 + p2 * (A1 + p2 * (A2 + p4 * p2 * (A3 + p2 * A4))));
+    const y = phi * (B0 + p2 * (B1 + p4 * (B2 + p2 * (B3 + p2 * B4))));
+    return [
+      (x + MAP.xMax) / (2 * MAP.xMax),
+      (MAP.yTop - y) / (MAP.yTop - MAP.yBot)
+    ];
+  }
+
+  const decoded = new WeakMap();
+  function getDots(layer) {
+    let pts = decoded.get(layer);
+    if (pts) return pts;
+    pts = [];
+    const rows = layer.m;
+    for (let r = 0; r < rows.length; r++) {
+      const hex = rows[r];
+      let c = 0;
+      for (let i = 0; i < hex.length; i++) {
+        const v = parseInt(hex[i], 16);
+        for (let b = 3; b >= 0; b--, c++) {
+          if ((v >> b) & 1) pts.push(c, r);
+        }
+      }
+    }
+    decoded.set(layer, pts);
+    return pts;
+  }
+
+  const ctx = canvas.getContext('2d');
+  const landCanvas = document.createElement('canvas');
+  const landCtx = landCanvas.getContext('2d');
+  const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const format = new Intl.NumberFormat('en-US');
   const count = n => format.format(n);
-  function render(data) {
-    const totals = [data.visitors, data.visits, data.countries, data.cities.length];
-    if (!totals.every(Number.isSafeInteger)) throw Error('Invalid totals');
-    root.querySelectorAll('dd').forEach((el,i) => el.textContent = count(totals[i]));
-    const peak = Math.max(1, ...data.cities.map(c => c.visits));
-    const city = root.querySelector('.world-city');
-    const latest = data.cities.reduce((a,b) => !a || b.last > a.last ? b : a, null);
-    if (latest) city.textContent = 'Latest visit · ' + latest.name + ', ' + latest.country;
-    const quantity = (n, word) => count(n) + ' ' + word + (n === 1 ? '' : 's');
-    for (const c of data.cities) {
-      const point = document.createElement('button');
-      const label = c.name + ', ' + c.country + '\n' + quantity(c.visitors, 'visitor') + ' · ' + quantity(c.visits, 'visit');
-      point.type = 'button';
-      point.setAttribute('aria-label', label);
-      point.style.left = (c.lon + 180) / 3.6 + '%';
-      point.style.top = (85 - c.lat) / 1.52 + '%';
-      point.style.setProperty('--size', 4 + 5 * Math.sqrt(c.visits / peak) + 'px');
-      point.classList.toggle('recent', Date.now() - c.last < 86400000);
-      function show() {
-        tip.textContent = label;
-        tip.hidden = false;
-        tip.style.left = Math.max(0, Math.min(point.offsetLeft + 12, plot.clientWidth - tip.offsetWidth)) + 'px';
-        tip.style.top = (point.offsetTop - tip.offsetHeight - 9) + 'px';
-      }
-      const hide = () => tip.hidden = true;
-      point.onfocus = point.onclick = point.onpointerenter = show;
-      point.onblur = point.onpointerleave = hide;
-      point.onkeydown = e => { if (e.key === 'Escape') hide(); };
-      plot.append(point);
-    }
-    note.textContent = data.cities.length
-      ? 'Unique browsers · Approximate locations'
-      : 'No city locations recorded yet.';
+  const quantity = (n, word) => count(n) + ' ' + word + (n === 1 ? '' : 's');
+
+  let W = 0, H = 0, dpr = 1;
+  let cities = [];
+  let points = [];
+  let hot = -1;
+  let visible = true;
+  let rafId = 0;
+  let hasRecent = false;
+
+  const isReduced = () => Boolean(motionQuery && motionQuery.matches);
+
+  function computePoints() {
+    const peak = Math.max(1, ...cities.map(c => c.visits));
+    const compact = W < 620;
+    const now = Date.now();
+    hasRecent = false;
+    points = cities.map(c => {
+      const [nx, ny] = project(c.lon, c.lat);
+      const strength = Math.sqrt(c.visits / peak);
+      const recent = now - c.last < 86400000;
+      if (recent) hasRecent = true;
+      return {
+        x: nx * W,
+        y: ny * H,
+        nx,
+        ny,
+        u: (compact ? 2.2 : 3.2) + strength * (compact ? 2.6 : 4.2),
+        recent,
+        city: c
+      };
+    });
   }
+
+  function buildLand() {
+    const layer = W < 620 ? MAP.lo : MAP.hi;
+    const pts = getDots(layer);
+    const cellX = W / layer.cols;
+    const cellY = H / layer.rows;
+    const radius = Math.max(0.55, Math.min(cellX, cellY) * 0.255);
+
+    landCanvas.width = Math.max(1, Math.round(W * dpr));
+    landCanvas.height = Math.max(1, Math.round(H * dpr));
+    landCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    landCtx.clearRect(0, 0, W, H);
+    landCtx.fillStyle = 'rgba(160, 184, 214, 0.41)';
+    landCtx.beginPath();
+    for (let i = 0; i < pts.length; i += 2) {
+      const x = (pts[i] + 0.5) * cellX;
+      const y = (pts[i + 1] + 0.5) * cellY;
+      landCtx.moveTo(x + radius, y);
+      landCtx.arc(x, y, radius, 0, TAU);
+    }
+    landCtx.fill();
+  }
+
+  function resize() {
+    const width = plot.clientWidth;
+    if (!width) return;
+    W = width;
+    H = plot.clientHeight || (width * MAP.hi.rows / MAP.hi.cols);
+    dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildLand();
+    computePoints();
+    draw(performance.now());
+  }
+
+  function draw(now) {
+    if (!W || !H) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(landCanvas, 0, 0, W, H);
+
+    const t = now / 1000;
+    const compact = W < 620;
+    const reduced = isReduced();
+
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const active = i === hot;
+      const u = p.u;
+
+      const outerR = u * 3.5;
+      const outer = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, outerR);
+      outer.addColorStop(0, `rgba(248, 194, 118, ${active ? 0.42 : 0.28})`);
+      outer.addColorStop(0.45, `rgba(246, 188, 110, ${active ? 0.16 : 0.09})`);
+      outer.addColorStop(1, 'rgba(246, 188, 110, 0)');
+      ctx.fillStyle = outer;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, outerR, 0, TAU);
+      ctx.fill();
+
+      const innerR = u * 1.45;
+      const inner = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, innerR);
+      inner.addColorStop(0, `rgba(255, 228, 184, ${active ? 0.88 : 0.66})`);
+      inner.addColorStop(0.55, `rgba(248, 198, 128, ${active ? 0.36 : 0.24})`);
+      inner.addColorStop(1, 'rgba(248, 198, 128, 0)');
+      ctx.fillStyle = inner;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, innerR, 0, TAU);
+      ctx.fill();
+
+      if (p.recent) {
+        if (!reduced) {
+          const q = (t * 0.36 + i * 0.31) % 1;
+          const ease = 1 - (1 - q) * (1 - q);
+          const ringR = u * 0.48 + ease * (compact ? 8.5 : 15);
+          ctx.strokeStyle = `rgba(250, 206, 142, ${(0.34 * (1 - q)).toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, ringR, 0, TAU);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = 'rgba(250, 206, 142, 0.2)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, u * 1.25, 0, TAU);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = active ? '#ffffff' : 'rgba(255, 240, 214, 0.96)';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, Math.max(1.6, u * 0.34), 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function tick(now) {
+    rafId = 0;
+    if (!canvas.isConnected) return;
+    draw(now);
+    if (visible && hasRecent && !isReduced()) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function scheduleDraw() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function showTip(index) {
+    hot = index;
+    const p = points[index];
+    if (!p) return hideTip();
+    const c = p.city;
+    tip.textContent = '';
+    const title = document.createElement('strong');
+    title.textContent = c.name + ', ' + c.country;
+    const detail = document.createElement('span');
+    detail.textContent = quantity(c.visitors, 'visitor') + ' · ' + quantity(c.visits, 'visit');
+    tip.append(title, detail);
+    tip.hidden = false;
+
+    const tipW = tip.offsetWidth;
+    const tipH = tip.offsetHeight;
+    let lx = p.x - tipW / 2;
+    lx = Math.max(6, Math.min(lx, W - tipW - 6));
+    let ly = p.y - tipH - 12;
+    if (ly < 6) ly = p.y + 14;
+    tip.style.left = lx + 'px';
+    tip.style.top = ly + 'px';
+    scheduleDraw();
+  }
+
+  function hideTip() {
+    if (hot === -1 && tip.hidden) return;
+    hot = -1;
+    tip.hidden = true;
+    scheduleDraw();
+  }
+
+  function renderCities(list) {
+    cities = Array.isArray(list) ? list : [];
+    computePoints();
+    pinsEl.textContent = '';
+    points.forEach((p, idx) => {
+      const c = p.city;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'world-pin';
+      btn.style.left = (p.nx * 100) + '%';
+      btn.style.top = (p.ny * 100) + '%';
+      btn.setAttribute(
+        'aria-label',
+        c.name + ', ' + c.country + ': ' + quantity(c.visitors, 'visitor') + ', ' + quantity(c.visits, 'visit')
+      );
+      btn.onpointerenter = () => showTip(idx);
+      btn.onfocus = () => showTip(idx);
+      btn.onclick = e => { e.stopPropagation(); showTip(idx); };
+      btn.onpointerleave = () => hideTip();
+      btn.onblur = () => hideTip();
+      btn.onkeydown = e => { if (e.key === 'Escape') hideTip(); };
+      pinsEl.append(btn);
+    });
+    scheduleDraw();
+  }
+
+  plot.addEventListener('pointermove', e => {
+    if (!points.length || e.pointerType === 'touch') return;
+    const rect = plot.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    let best = -1;
+    let bestDist = 18;
+    for (let i = 0; i < points.length; i++) {
+      const d = Math.hypot(points[i].x - x, points[i].y - y);
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    }
+    if (best >= 0) {
+      if (best !== hot) showTip(best);
+    } else if (hot !== -1) {
+      hideTip();
+    }
+  });
+
+  plot.addEventListener('pointerleave', () => hideTip());
+  plot.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.world-pin')) hideTip();
+  });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      hideTip();
+      resize();
+    }).observe(plot);
+  } else {
+    window.addEventListener('resize', () => {
+      hideTip();
+      resize();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const was = visible;
+      visible = entries[0].isIntersecting;
+      if (visible && !was) scheduleDraw();
+    }).observe(plot);
+  }
+
+  if (motionQuery?.addEventListener) {
+    motionQuery.addEventListener('change', () => scheduleDraw());
+  }
+
+  resize();
+
+  const endpoint = root.dataset.endpoint;
+  if (!endpoint) return;
+
   async function load() {
     let options = {};
     try {
@@ -48,19 +313,24 @@
         const id = localStorage.getItem('rpd-browser') || crypto.randomUUID();
         localStorage.setItem('rpd-browser', id);
         const last = Number(sessionStorage.getItem('rpd-visit'));
-        if (Date.now() - last > 1800000) options = {method:'POST', body:id};
+        if (Date.now() - last > 1800000) options = { method: 'POST', body: id };
       }
     } catch { /* With storage disabled, only read the public totals. */ }
     try {
-      const response = await fetch(endpoint, {...options, credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(8000)});
-      if (!response.ok) throw Error('Statistics unavailable');
-      render(await response.json());
-      if (options.method) sessionStorage.setItem('rpd-visit', Date.now());
-    } catch { note.textContent = 'Visitor statistics are temporarily unavailable.'; }
+      const response = await fetch(endpoint, {
+        ...options,
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      renderCities(data?.cities);
+      if (options.method) {
+        try { sessionStorage.setItem('rpd-visit', Date.now()); } catch {}
+      }
+    } catch { /* Keep the clean dot-matrix world map visible even if stats are unreachable. */ }
   }
-  plot.addEventListener('pointerdown', e => {
-    if (e.target === plot) tip.hidden = true;
-  });
-  window.addEventListener('resize', () => { tip.hidden = true; });
+
   load();
 })();
