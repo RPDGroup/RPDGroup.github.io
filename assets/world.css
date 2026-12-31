@@ -1,0 +1,24 @@
+.worldwide {padding-block:24px 46px}
+.world-panel {background:#162438;color:white;border-radius:14px;padding:clamp(14px,3vw,40px)}
+.world-totals {display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;margin:0 0 16px;padding-bottom:22px;border-bottom:1px solid #ffffff24}
+.world-totals div {display:flex;flex-direction:column-reverse;text-align:center}
+.world-totals div+div {border-left:1px solid #ffffff24}
+.world-totals dt,.world-key {color:#cfdae8;font-size:clamp(12px,1.2vw,15px)}
+.world-totals dd {font-size:clamp(26px,3vw,44px);line-height:1.3;margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+.world-plot {position:relative;aspect-ratio:1080/456;background:url(world-land.svg) center/contain no-repeat}
+.world-plot button {position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:0;width:18px;height:18px;display:grid;place-items:center;cursor:pointer}
+.world-plot button::before,.world-key span::before {content:"";display:inline-block;background:#ffbe67;width:var(--size,8px);height:var(--size,8px);border-radius:50%;box-shadow:0 0 7px #f4994688}
+.world-plot .recent::after {content:"";position:absolute;width:var(--size);height:var(--size);border-radius:50%;border:1px solid #ffbe67;transform:scale(1.8)}
+@media(prefers-reduced-motion:no-preference){.world-plot .recent::after{animation:world-ring 2.6s infinite ease-out}}
+@keyframes world-ring {from{transform:scale(1);opacity:1}to{transform:scale(3);opacity:0}}
+.world-tip {position:absolute;z-index:2;pointer-events:none;white-space:pre-line;border-radius:7px;background:white;color:#162438;font-size:13px;padding:8px 12px;box-shadow:0 4px 12px #0003;max-width:95%}
+.world-key {display:flex;justify-content:center;gap:2em;margin-top:14px}
+.world-key span::before {margin-right:9px}
+.world-key span+span::before {outline:1px solid #ffbe67;outline-offset:3px}
+.world-note {font-size:13px;color:var(--muted);margin:12px 0 0}
+@media(max-width:600px){
+ .world-totals{grid-template-columns:repeat(2,1fr)}
+ .world-totals div:nth-child(3){border:0}
+ .world-key{gap:14px;font-size:11px}
+ .world-plot button::before{max-width:8px;max-height:8px}
+}
