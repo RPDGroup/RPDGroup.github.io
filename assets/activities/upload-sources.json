@@ -1649,6 +1649,336 @@
           "sha256": "fc8842e12f104b363d391a72787ab0702191a17cd849d4390d042adc5a671fe9"
         }
       ]
+    },
+    {
+      "id": "birthday-cake",
+      "source_filename": "bb90764188962402d0bee0f822acffa1.jpg",
+      "source_sha256": "6822c6bca9eff29a1959f28957016630ad05fe81ee65f0b073dff52dd7898094",
+      "source_bytes": 231741,
+      "source_dimensions": [
+        1706,
+        1129
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1706,
+        1129
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/birthday-cake-thumb.webp",
+          "width": 720,
+          "height": 476,
+          "quality": 74,
+          "bytes": 39632,
+          "sha256": "b1b8ba33646dce6fb97a1b4bdd8606c4c29d8f3f9fa2cfb5d53a66402adf926c"
+        },
+        {
+          "file": "assets/activities/birthday-cake-full.webp",
+          "width": 1706,
+          "height": 1129,
+          "quality": 80,
+          "bytes": 170096,
+          "sha256": "82c41d591df6cb795db82307b1ec9250b2effdb52ad50b77ad296a2afba4ed39"
+        }
+      ]
+    },
+    {
+      "id": "shopping-trip",
+      "source_filename": "2dd9a49da87e195132e0ea082bf7bbd7.jpg",
+      "source_sha256": "a27575f6664593192031cfb7c31fd57dfda3f03ba69532dae0d8eaf32d5957c3",
+      "source_bytes": 519169,
+      "source_dimensions": [
+        1572,
+        1180
+      ],
+      "source_exif_orientation": 1,
+      "upright_dimensions": [
+        1572,
+        1180
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/shopping-trip-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 62412,
+          "sha256": "936982ff62cffd87f788600ced6334900bf31bb9006cde9714de9967796d2d41"
+        },
+        {
+          "file": "assets/activities/shopping-trip-full.webp",
+          "width": 1572,
+          "height": 1180,
+          "quality": 80,
+          "bytes": 218356,
+          "sha256": "5e25925079f21765b4259967a7c10d70d586729123c3eeb41902efc369d63945"
+        }
+      ]
+    },
+    {
+      "id": "dumpling-table",
+      "source_filename": "7284293033cc27fd0c17a29d4d4512db.jpg",
+      "source_sha256": "a12e42762487e16bf4b56d941949e5978372470c25e80f27e55a82a3ac6aac35",
+      "source_bytes": 582341,
+      "source_dimensions": [
+        4096,
+        3072
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        4096,
+        3072
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/dumpling-table-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 42718,
+          "sha256": "6cd157d330c9fef80b0489d070534ef0f5e0c32db55d8e0f0082a805e9560171"
+        },
+        {
+          "file": "assets/activities/dumpling-table-full.webp",
+          "width": 2048,
+          "height": 1536,
+          "quality": 80,
+          "bytes": 256788,
+          "sha256": "ef7e599170208515204197c65c7e681bd9ed0c3f849907ed0f0df85b1cbe03d3"
+        }
+      ]
+    },
+    {
+      "id": "serving-dumplings",
+      "source_filename": "44dec0ec9e7a34f4f613e0725e3e7f9c.jpg",
+      "source_sha256": "8e55f1e7fe745094ea58f579db88baa287ed01c35d421a23bc66e2173e40d097",
+      "source_bytes": 192304,
+      "source_dimensions": [
+        1280,
+        1707
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1280,
+        1707
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/serving-dumplings-thumb.webp",
+          "width": 540,
+          "height": 720,
+          "quality": 74,
+          "bytes": 35878,
+          "sha256": "11361b25ed7512c4d5b45793bf6b3dfc21e901e2ae0bface26fa14075c9fc89f"
+        },
+        {
+          "file": "assets/activities/serving-dumplings-full.webp",
+          "width": 1280,
+          "height": 1707,
+          "quality": 80,
+          "bytes": 124480,
+          "sha256": "39c3bcde39e4d0280f46fba47a3b318c972f18156837f3c652e4f7084b29eff1"
+        }
+      ]
+    },
+    {
+      "id": "grill-dinner",
+      "source_filename": "69c6d72a8f27dd725f752ded3475502c.jpg",
+      "source_sha256": "7279358c843007d49a4755e00e6c3f44c406e09477cc1465d388f45c5603fc2b",
+      "source_bytes": 264645,
+      "source_dimensions": [
+        1707,
+        1280
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1707,
+        1280
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/grill-dinner-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 52884,
+          "sha256": "aff4544dc738556f7592da8d6b0fd8dbb12542ca8714ded72ecd6907f095886c"
+        },
+        {
+          "file": "assets/activities/grill-dinner-full.webp",
+          "width": 1707,
+          "height": 1280,
+          "quality": 80,
+          "bytes": 198666,
+          "sha256": "b8510b392f87aeae06e61a03cc68f9cea28c3d65fb017472f9c43901e5c75b3b"
+        }
+      ]
+    },
+    {
+      "id": "costume-mirror",
+      "source_filename": "2b6046969ab47216249cec5785226b35.jpg",
+      "source_sha256": "a59eb096821703ef48792ec29ff584d0033b0a6178e0166d8f9d754d6208b63d",
+      "source_bytes": 3711675,
+      "source_dimensions": [
+        3048,
+        4064
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        3048,
+        4064
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/costume-mirror-thumb.webp",
+          "width": 540,
+          "height": 720,
+          "quality": 74,
+          "bytes": 46668,
+          "sha256": "06de0e2e92fe23a2b787c0c8beb8d555b2bde16e253e650bee127341f754d104"
+        },
+        {
+          "file": "assets/activities/costume-mirror-full.webp",
+          "width": 1536,
+          "height": 2048,
+          "quality": 80,
+          "bytes": 286794,
+          "sha256": "4ddcbef6629ebe7e0ffaa15257a5b16f0a2fda25e87787ed53ab735cc5ef70c1"
+        }
+      ]
+    },
+    {
+      "id": "lanterns-sword",
+      "source_filename": "codex-clipboard-33d2ce48-852e-4165-bccf-90ad875f022c.jpg",
+      "source_sha256": "f7bc7a559b2c6e6c28a54a62e4a39e04314d7410924e740925fe2a46c3f5b549",
+      "source_bytes": 276921,
+      "source_dimensions": [
+        1440,
+        2160
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1440,
+        2160
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/lanterns-sword-thumb.webp",
+          "width": 480,
+          "height": 720,
+          "quality": 74,
+          "bytes": 41518,
+          "sha256": "0a703345e2ca0b1a51175b896a81a0e258bf987ac6871199f60fca8271489aaa"
+        },
+        {
+          "file": "assets/activities/lanterns-sword-full.webp",
+          "width": 1365,
+          "height": 2048,
+          "quality": 80,
+          "bytes": 225212,
+          "sha256": "eb4f4006ffb77d8da0fddf8d5d708c38290d4c0ebbbc14f260ca7c0b2a4ab5e5"
+        }
+      ]
+    },
+    {
+      "id": "changan-lantern",
+      "source_filename": "codex-clipboard-811ba572-5443-45b8-a65c-5715ddc897ad.jpg",
+      "source_sha256": "9ee076476ee2a2af317b765256c024303f0683f414cf5a5a4704c0f1afd08ce3",
+      "source_bytes": 162999,
+      "source_dimensions": [
+        1440,
+        2160
+      ],
+      "source_exif_orientation": null,
+      "upright_dimensions": [
+        1440,
+        2160
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/changan-lantern-thumb.webp",
+          "width": 480,
+          "height": 720,
+          "quality": 74,
+          "bytes": 22794,
+          "sha256": "3388e8769dba32e4cc4a37afe80f572fb48b503099fb43308a88aafa262a245c"
+        },
+        {
+          "file": "assets/activities/changan-lantern-full.webp",
+          "width": 1365,
+          "height": 2048,
+          "quality": 80,
+          "bytes": 112600,
+          "sha256": "5250d6cdd3ee28804184cd7739ddcca0ceb566ea419bf56accb3d8e8ede50fa6"
+        }
+      ]
+    },
+    {
+      "id": "dinner-window",
+      "source_filename": "ac1dd54e8e82dd59bdaaed51fe77c742.jpg",
+      "source_sha256": "8c7bd84982195e8775b721954f1585dcba9c8ef096770fc13966f7b8bb33a699",
+      "source_bytes": 4309333,
+      "source_dimensions": [
+        3672,
+        4896
+      ],
+      "source_exif_orientation": 7,
+      "upright_dimensions": [
+        4896,
+        3672
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/dinner-window-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 44144,
+          "sha256": "66c9abe0176b12a2cdde426736a055cbc14389ea5340fc18503c8c682bc8441d"
+        },
+        {
+          "file": "assets/activities/dinner-window-full.webp",
+          "width": 2048,
+          "height": 1536,
+          "quality": 80,
+          "bytes": 201994,
+          "sha256": "5b889a3213e6adee14fc01b0acd1d76e00804c378ba73ff6f3ae0a0c83639f63"
+        }
+      ]
+    },
+    {
+      "id": "dinner-table",
+      "source_filename": "f53d06cf1d61cbbbdc31d715fce8d012.jpg",
+      "source_sha256": "47de83df44afeac3f20a8d6965103f75c335562127cb35456950f0c090af047e",
+      "source_bytes": 4524051,
+      "source_dimensions": [
+        3672,
+        4896
+      ],
+      "source_exif_orientation": 5,
+      "upright_dimensions": [
+        4896,
+        3672
+      ],
+      "outputs": [
+        {
+          "file": "assets/activities/dinner-table-thumb.webp",
+          "width": 720,
+          "height": 540,
+          "quality": 74,
+          "bytes": 41098,
+          "sha256": "77c8fc6ff5f7766444b10dbfde06e5ee2414584098a050a0ea64af2c6446ddd5"
+        },
+        {
+          "file": "assets/activities/dinner-table-full.webp",
+          "width": 2048,
+          "height": 1536,
+          "quality": 80,
+          "bytes": 210628,
+          "sha256": "8e8d228109cc8f653eb724ff4aa452b5f5e03dce6ffb1538eabf4bbab6fb319e"
+        }
+      ]
     }
   ],
   "duplicate_sources": [

@@ -7,6 +7,126 @@
   ],
   "photos": [
     {
+      "id": "birthday-cake",
+      "category": "together",
+      "title": "A birthday celebration in the lab",
+      "thumbnail": {
+        "src": "assets/activities/birthday-cake-thumb.webp",
+        "width": 720,
+        "height": 476
+      },
+      "image": "assets/activities/birthday-cake-full.webp",
+      "section": "celebrations"
+    },
+    {
+      "id": "shopping-trip",
+      "category": "together",
+      "title": "A group selfie after grocery shopping",
+      "thumbnail": {
+        "src": "assets/activities/shopping-trip-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/shopping-trip-full.webp",
+      "section": "everyday"
+    },
+    {
+      "id": "dumpling-table",
+      "category": "together",
+      "title": "Dumplings and side dishes to share",
+      "thumbnail": {
+        "src": "assets/activities/dumpling-table-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/dumpling-table-full.webp",
+      "section": "celebrations"
+    },
+    {
+      "id": "serving-dumplings",
+      "category": "together",
+      "title": "Setting the table for dumplings",
+      "thumbnail": {
+        "src": "assets/activities/serving-dumplings-thumb.webp",
+        "width": 540,
+        "height": 720
+      },
+      "image": "assets/activities/serving-dumplings-full.webp",
+      "section": "celebrations"
+    },
+    {
+      "id": "grill-dinner",
+      "category": "together",
+      "title": "Dinner around the grill",
+      "thumbnail": {
+        "src": "assets/activities/grill-dinner-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/grill-dinner-full.webp",
+      "section": "celebrations"
+    },
+    {
+      "id": "costume-mirror",
+      "category": "together",
+      "title": "A mirror selfie in traditional dress",
+      "thumbnail": {
+        "src": "assets/activities/costume-mirror-thumb.webp",
+        "width": 540,
+        "height": 720
+      },
+      "image": "assets/activities/costume-mirror-full.webp",
+      "section": "outings"
+    },
+    {
+      "id": "lanterns-sword",
+      "category": "together",
+      "title": "A portrait with a sword under red lanterns",
+      "thumbnail": {
+        "src": "assets/activities/lanterns-sword-thumb.webp",
+        "width": 480,
+        "height": 720
+      },
+      "image": "assets/activities/lanterns-sword-full.webp",
+      "section": "outings"
+    },
+    {
+      "id": "changan-lantern",
+      "category": "together",
+      "title": "Holding a Chang’an lantern at night",
+      "thumbnail": {
+        "src": "assets/activities/changan-lantern-thumb.webp",
+        "width": 480,
+        "height": 720
+      },
+      "image": "assets/activities/changan-lantern-full.webp",
+      "section": "outings"
+    },
+    {
+      "id": "dinner-window",
+      "category": "together",
+      "title": "A group selfie by the window",
+      "thumbnail": {
+        "src": "assets/activities/dinner-window-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/dinner-window-full.webp",
+      "section": "celebrations"
+    },
+    {
+      "id": "dinner-table",
+      "category": "together",
+      "title": "A view from the other end of the table",
+      "thumbnail": {
+        "src": "assets/activities/dinner-table-thumb.webp",
+        "width": 720,
+        "height": 540
+      },
+      "image": "assets/activities/dinner-table-full.webp",
+      "section": "celebrations"
+    },
+    {
       "id": "group-dinner",
       "category": "together",
       "title": "Dinner with the group",
@@ -1311,6 +1431,46 @@
     "upload-023": [
       50,
       70
+    ],
+    "birthday-cake": [
+      50,
+      22
+    ],
+    "shopping-trip": [
+      50,
+      35
+    ],
+    "dumpling-table": [
+      50,
+      52
+    ],
+    "serving-dumplings": [
+      50,
+      18
+    ],
+    "grill-dinner": [
+      50,
+      35
+    ],
+    "costume-mirror": [
+      50,
+      30
+    ],
+    "lanterns-sword": [
+      50,
+      23
+    ],
+    "changan-lantern": [
+      50,
+      32
+    ],
+    "dinner-window": [
+      50,
+      38
+    ],
+    "dinner-table": [
+      50,
+      44
     ]
   },
   "homepage_first": [
