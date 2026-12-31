@@ -12,14 +12,18 @@
     if (!totals.every(Number.isSafeInteger)) throw Error('Invalid totals');
     root.querySelectorAll('dd').forEach((el,i) => el.textContent = count(totals[i]));
     const peak = Math.max(1, ...data.cities.map(c => c.visits));
+    const city = root.querySelector('.world-city');
+    const latest = data.cities.reduce((a,b) => !a || b.last > a.last ? b : a, null);
+    if (latest) city.textContent = 'Latest visit · ' + latest.name + ', ' + latest.country;
+    const quantity = (n, word) => count(n) + ' ' + word + (n === 1 ? '' : 's');
     for (const c of data.cities) {
       const point = document.createElement('button');
-      const label = c.name + ', ' + c.country + '\n' + count(c.visitors) + ' visitors · ' + count(c.visits) + ' visits';
+      const label = c.name + ', ' + c.country + '\n' + quantity(c.visitors, 'visitor') + ' · ' + quantity(c.visits, 'visit');
       point.type = 'button';
       point.setAttribute('aria-label', label);
       point.style.left = (c.lon + 180) / 3.6 + '%';
       point.style.top = (85 - c.lat) / 1.52 + '%';
-      point.style.setProperty('--size', 5 + 9 * Math.sqrt(c.visits / peak) + 'px');
+      point.style.setProperty('--size', 4 + 5 * Math.sqrt(c.visits / peak) + 'px');
       point.classList.toggle('recent', Date.now() - c.last < 86400000);
       function show() {
         tip.textContent = label;
@@ -34,7 +38,7 @@
       plot.append(point);
     }
     note.textContent = data.cities.length
-      ? 'Visitors are counted by browser. Locations are approximate. Larger dots indicate more visits.'
+      ? 'Unique browsers · Approximate locations'
       : 'No city locations recorded yet.';
   }
   async function load() {
@@ -54,5 +58,9 @@
       if (options.method) sessionStorage.setItem('rpd-visit', Date.now());
     } catch { note.textContent = 'Visitor statistics are temporarily unavailable.'; }
   }
+  plot.addEventListener('pointerdown', e => {
+    if (e.target === plot) tip.hidden = true;
+  });
+  window.addEventListener('resize', () => { tip.hidden = true; });
   load();
 })();
