@@ -82,78 +82,6 @@
       "photo": "assets/members/yuan-cheng.webp"
     },
     {
-      "id": "pengjia-ma",
-      "name": "Pengjia Ma",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/pengjia-ma.webp"
-    },
-    {
-      "id": "songyang-diao",
-      "name": "Songyang Diao",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/songyang-diao.webp"
-    },
-    {
-      "id": "xin-yang",
-      "name": "Xin Yang",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/xin-yang.webp"
-    },
-    {
-      "id": "ying-hu",
-      "name": "Ying Hu",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/ying-hu.webp"
-    },
-    {
-      "id": "zhixiang-sui",
-      "name": "Zhixiang Sui",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/zhixiang-sui.webp"
-    },
-    {
-      "id": "guofeng-yang",
-      "name": "Guofeng Yang",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/guofeng-yang.webp"
-    },
-    {
-      "id": "yubin-liu",
-      "name": "Yubin Liu",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/yubin-liu.webp"
-    },
-    {
-      "id": "yuxue-xia",
-      "name": "Yuxue Xia",
-      "role": "Master's student",
-      "group": "master",
-      "status": "current",
-      "admission_year": 2024,
-      "photo": "assets/members/yuxue-xia.webp"
-    },
-    {
       "id": "duo-liu",
       "name": "Duo Liu",
       "role": "Master's student",
@@ -301,6 +229,78 @@
       "group": "alumni",
       "status": "previous",
       "photo": "assets/members/chunxiao-shi.webp"
+    },
+    {
+      "id": "pengjia-ma",
+      "name": "Pengjia Ma",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/pengjia-ma.webp"
+    },
+    {
+      "id": "songyang-diao",
+      "name": "Songyang Diao",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/songyang-diao.webp"
+    },
+    {
+      "id": "xin-yang",
+      "name": "Xin Yang",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/xin-yang.webp"
+    },
+    {
+      "id": "ying-hu",
+      "name": "Ying Hu",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/ying-hu.webp"
+    },
+    {
+      "id": "zhixiang-sui",
+      "name": "Zhixiang Sui",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/zhixiang-sui.webp"
+    },
+    {
+      "id": "guofeng-yang",
+      "name": "Guofeng Yang",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/guofeng-yang.webp"
+    },
+    {
+      "id": "yubin-liu",
+      "name": "Yubin Liu",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/yubin-liu.webp"
+    },
+    {
+      "id": "yuxue-xia",
+      "name": "Yuxue Xia",
+      "role": "Alumni",
+      "group": "alumni",
+      "status": "previous",
+      "admission_year": 2024,
+      "photo": "assets/members/yuxue-xia.webp"
     }
   ]
 }
